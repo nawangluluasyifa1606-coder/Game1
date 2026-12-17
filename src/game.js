@@ -121,6 +121,23 @@
   window.addEventListener("keyup",e=>E.keys.delete(e.key.toLowerCase()));
   document.querySelectorAll("[data-dir]").forEach(b=>{const d=b.dataset.dir;const on=e=>{e.preventDefault();E.touch.add(d);};const off=e=>{e.preventDefault();E.touch.delete(d);};b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);});
   $("action-btn").addEventListener("pointerdown",e=>{e.preventDefault();interact();});
+  async function toggleOrientation(){
+    try{
+      if(!document.fullscreenElement){
+        const el=document.documentElement;
+        if(el.requestFullscreen) await el.requestFullscreen();
+      }
+      if(screen.orientation && screen.orientation.lock){
+        await screen.orientation.lock("landscape");
+        toast("Mode landscape diaktifkan.");
+      }else{
+        toast("Putar HP ke samping. Browser ini tidak mendukung kunci rotasi otomatis.");
+      }
+    }catch(err){
+      toast("Putar otomatis dibatasi browser. Aktifkan rotasi otomatis di HP.");
+    }
+  }
+  $("rotate-btn").onclick=toggleOrientation;
   $("sound-btn").onclick=()=>toast("Audio akan ditambahkan pada tahap berikutnya.");
   load();E.start();window.BQGame={update};
 })();
