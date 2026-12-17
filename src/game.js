@@ -131,7 +131,7 @@
         await screen.orientation.lock("landscape");
         toast("Mode landscape diaktifkan.");
       }else{
-        toast("Putar HP ke samping. Browser ini tidak mendukung kunci rotasi otomatis.");
+        toast("UI menyesuaikan layar. Putar HP jika ingin tampilan landscape.");
       }
     }catch(err){
       toast("Putar otomatis dibatasi browser. Aktifkan rotasi otomatis di HP.");
