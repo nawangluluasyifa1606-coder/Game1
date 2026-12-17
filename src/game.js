@@ -209,6 +209,9 @@
     if(id==="lake")startLakeMini(play);
     if(id==="cave")startCaveMini(play);
     if(id==="maze")startMazeMini(play);
+    // The chest interaction changed the scene to "mini", but the overlay
+    // was never made visible. This is why the chest looked unopenable.
+    show("mini-overlay");
   }
   function startMemoryMini(play){
     const symbols=["🌙","🍄","🦋","🌸","🌿","🔮","🍁","🪻","🌙","🍄","🦋","🌸","🌿","🔮","🍁","🪻"].sort(()=>Math.random()-.5);
@@ -217,7 +220,7 @@
     let first=null,lock=true,pairs=0,moves=0;
     symbols.forEach(sym=>{const b=document.createElement("button");b.className="memory-tile";b.textContent=sym;b.dataset.symbol=sym;b.dataset.open="1";grid.appendChild(b);
       b.onclick=()=>{if(lock||b.dataset.open==="1"||b.classList.contains("matched"))return;b.textContent=sym;b.dataset.open="1";if(!first){first=b;return;}moves++;lock=true;
-        if(first.dataset.symbol===sym){first.classList.add("matched");b.classList.add("matched");first.disabled=b.disabled=true;first=null;pairs++;status.textContent=`Pasangan ${pairs}/6 · Langkah ${moves}`;lock=false;if(pairs===8)finishMini("memory");}
+        if(first.dataset.symbol===sym){first.classList.add("matched");b.classList.add("matched");first.disabled=b.disabled=true;first=null;pairs++;status.textContent=`Pasangan ${pairs}/8 · Langkah ${moves}`;lock=false;if(pairs===8)finishMini("memory");}
         else{const prev=first;first=null;miniTimer(()=>{prev.textContent="?";b.textContent="?";prev.dataset.open=b.dataset.open="0";lock=false;},650);}
       };
     });
