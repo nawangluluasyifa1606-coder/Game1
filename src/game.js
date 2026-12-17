@@ -1,7 +1,7 @@
 (() => {
   const E=window.BQEngine, $=id=>document.getElementById(id);
   const screens=["screen-menu","screen-create","mini-overlay"];
-  const state={scene:"menu",heroName:"Adventurer",hair:"#5a352b",shirt:"#4f8f78",memories:0,quest:0,dialogue:0,miniScore:0,near:null,toastTimer:0};
+  const state={scene:"menu",heroName:"Adventurer",hair:"#5a352b",shirt:"#4f8f78",memories:0,quest:0,dialogue:0,miniScore:0,near:null,toastTimer:0,letters:{},completedMinis:[]};
   const hide=id=>$(id).classList.add("hidden"),show=id=>$(id).classList.remove("hidden");
   const toast=(s)=>{$("toast").textContent=s;$("toast").classList.add("show");state.toastTimer=2.1;};
   const rect=(x,y,w,h)=>({x,y,w,h});
@@ -56,13 +56,17 @@
   }
   function interact(){
     const o=state.near;if(!o){toast("Tidak ada apa-apa di dekatmu.");return;}
-    if(o.type==="pickup"){o.visible=false;state.memories++;$("item-count").textContent=state.memories;$("quest-progress").textContent=`${state.memories} / 3 kenangan ditemukan`;toast("✦ "+(state.memories===1?"Kamu menemukan sebuah kenangan!":"Kenangan terkumpul!"));if(state.memories===3){state.quest=1;$("quest-title").textContent="Kembali temui Mira";toast("Jurnal diperbarui: temui Mira!");}return;}
-    if(o.type==="arcade"){startMini();return;}
+    if(o.type==="pickup"){o.visible=false;state.memories++;updateQuestUI();$("quest-progress").textContent=`${state.memories} / 3 kenangan ditemukan`;toast("✦ "+(state.memories===1?"Kamu menemukan sebuah kenangan!":"Kenangan terkumpul!"));if(state.memories===3){state.quest=1;$("quest-title").textContent="Kembali temui Mira";toast("Jurnal diperbarui: temui Mira!");}return;}
+    if(o.type==="arcade"){showMiniHub();return;}
     if(o===E.world.npc){
       if(state.memories<3){
         openDialogue("MIRA",["Hei, petualang! Aku sedang mengumpulkan tiga kenangan kecil untuk seseorang yang sangat spesial.","Katanya, kenangan itu tersebar di sekitar tempat ini. Coba cari yang berkilau, ya!","Kalau sudah terkumpul, kembali temui aku. Ada sesuatu yang ingin kuberikan."]);
+      }else if(state.completedMinis.length<4){
+        $("quest-title").textContent="Selesaikan 4 mini-game";
+        openDialogue("MIRA",["Tiga kenangan itu sudah kamu temukan. Bagus sekali!","Tapi aku masih punya empat tantangan kecil untukmu. Setiap tantangan menyimpan satu surat.","Selesaikan semuanya, lalu kembali ke sini. Kita akan membacanya bersama."]);
       }else{
-        openDialogue("MIRA",["Kamu berhasil mengumpulkan semuanya!","Setiap kenangan punya cerita. Dan hari ini, cerita paling indah adalah tentang kamu.","Ayo, ada satu kejutan terakhir menunggumu..."],finishQuest);
+        $("quest-title").textContent="Kembali temui Mira";
+        openDialogue("MIRA",["Kamu berhasil menyelesaikan semuanya.","Empat tantangan, empat surat, dan satu perjalanan yang akan selalu punya tempat istimewa.","Sekarang waktunya membuka semua surat yang kamu kumpulkan."],finishQuest);
       }
     }
   }
@@ -83,12 +87,113 @@
     }
     $("dialogue-text").textContent=dialogLines[dialogIndex];
   }
-  function finishQuest(){
-    openDialogue("A LITTLE SURPRISE",["Kamu sudah sampai di akhir petualangan kecil ini.","Tapi hadiah terbaik bukanlah benda yang bisa disimpan di tas...","Selamat ulang tahun. Semoga hari-harimu selalu dipenuhi hal-hal baik. ♥"]);
-    $("status-text").textContent="QUEST COMPLETE · HAPPY BIRTHDAY";
+  const miniDefs=[
+    {id:"memory",name:"Memory Forest",desc:"Cocokkan 6 pasang simbol hutan.",letter:"Surat dari Hutan",body:"Terima kasih sudah mau meluangkan waktu untuk hal-hal kecil. Kadang kebahagiaan bukan tentang sesuatu yang besar, tetapi tentang momen sederhana yang kita ingat lama."},
+    {id:"lake",name:"Starry Lake",desc:"Kumpulkan 10 bintang dan hindari batu.",letter:"Surat dari Danau",body:"Semoga langkahmu selalu menemukan cahaya, bahkan saat jalan terasa gelap. Kalau suatu hari kamu lelah, ingat bahwa kamu tidak harus selalu kuat setiap saat."},
+    {id:"cave",name:"Crystal Cave",desc:"Ingat urutan kristal dan ulangi nadanya.",letter:"Surat dari Gua Kristal",body:"Ada banyak hal indah tentang dirimu yang mungkin tidak selalu kamu sadari. Semoga kamu terus melihat dirimu dengan lembut, dan tidak lupa bangga pada perjalananmu sendiri."},
+    {id:"maze",name:"Lost Gift Maze",desc:"Temukan kunci, lalu buka peti hadiah.",letter:"Surat dari Labirin",body:"Ke mana pun petualangan membawamu, semoga kamu selalu punya alasan untuk tersenyum, keberanian untuk mencoba lagi, dan seseorang yang senang melihatmu bahagia."}
+  ];
+  let miniCurrent=null, miniTimers=[], miniAnim=0, miniState={};
+  function clearMiniJobs(){miniTimers.forEach(clearTimeout);miniTimers=[];cancelAnimationFrame(miniAnim);miniAnim=0;}
+  function miniTimer(fn,ms){const id=setTimeout(fn,ms);miniTimers.push(id);return id;}
+  function finishMini(id){
+    if(state.completedMinis.includes(id))return;
+    state.completedMinis.push(id);
+    const def=miniDefs.find(x=>x.id===id);state.letters[id]=true;
+    toast("Surat diperoleh: "+def.letter);
+    const play=$("mini-play");play.innerHTML=`<div class="mini-win"><div class="letter-seal">✉</div><h3>Tantangan selesai!</h3><p>Kamu mendapatkan <b>${def.letter}</b>.</p><p class="small">Surat disimpan di jurnal. Isinya baru bisa dibaca di akhir petualangan.</p><button id="mini-again" class="primary">KEMBALI KE TANTANGAN</button></div>`;
+    $("mini-copy").textContent="Satu kenangan baru berhasil kamu bawa pulang.";
+    $("mini-close").textContent="KEMBALI KE DUNIA";
+    $("mini-again").onclick=showMiniHub;
+    updateQuestUI();
+    if(state.completedMinis.length===4){$("quest-title").textContent="Kembali temui Mira";toast("Semua surat terkumpul. Kembali temui Mira!");}
   }
-  function startMini(){state.scene="mini";state.miniScore=0;$("mini-title").textContent="Star Catch";$("mini-copy").textContent="Tangkap 3 bintang dengan mengetuknya.";const play=$("mini-play");play.innerHTML="";for(let i=0;i<5;i++){const b=document.createElement("button");b.className="mini-star";b.textContent="✦";b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.style.opacity=".25";state.miniScore++;if(state.miniScore>=3){$("mini-copy").textContent="Hebat! Kamu menangkap cukup banyak bintang.";toast("Mini-game selesai!");}};play.appendChild(b);}show("mini-overlay");}
-  function closeMini(){hide("mini-overlay");state.scene="world";toast("Bintang-bintang tersimpan di hatimu.");}
+  function updateQuestUI(){
+    $("quest-progress").textContent=`${state.memories} / 3 kenangan · ${state.completedMinis.length}/4 surat`;
+    $("item-count").textContent=state.memories;
+  }
+  function showMiniHub(){
+    clearMiniJobs();miniCurrent=null;state.scene="mini";
+    $("mini-title").textContent="Empat Kenangan Kecil";
+    $("mini-copy").textContent="Selesaikan setiap tantangan untuk mendapatkan satu surat. Semua surat akan dibuka di akhir.";
+    const play=$("mini-play");play.innerHTML="";
+    const grid=document.createElement("div");grid.className="mini-hub-grid";
+    miniDefs.forEach((d,i)=>{
+      const done=state.completedMinis.includes(d.id),b=document.createElement("button");
+      b.className="mini-option";b.disabled=done;
+      b.innerHTML=`<span class="mini-number">0${i+1}</span><b>${d.name}</b><small>${done?'✉ SURAT SUDAH DIDAPAT':d.desc}</small>`;
+      b.onclick=()=>startMini(d.id);grid.appendChild(b);
+    });
+    play.appendChild(grid);$("mini-close").textContent="KEMBALI KE DUNIA";show("mini-overlay");
+  }
+  function startMini(id){
+    clearMiniJobs();miniCurrent=id;state.scene="mini";
+    const d=miniDefs.find(x=>x.id===id);$("mini-title").textContent=d.name;$("mini-copy").textContent=d.desc;
+    $("mini-close").textContent="KEMBALI KE TANTANGAN";
+    const play=$("mini-play");play.innerHTML="";
+    if(id==="memory")startMemoryMini(play);
+    if(id==="lake")startLakeMini(play);
+    if(id==="cave")startCaveMini(play);
+    if(id==="maze")startMazeMini(play);
+  }
+  function startMemoryMini(play){
+    const symbols=["🌙","🍄","🦋","🌸","🌿","🔮","🌙","🍄","🦋","🌸","🌿","🔮"].sort(()=>Math.random()-.5);
+    const grid=document.createElement("div");grid.className="memory-mini-grid";play.appendChild(grid);
+    const status=document.createElement("p");status.className="small mini-status";status.textContent="Hafalkan simbolnya...";play.appendChild(status);
+    let first=null,lock=true,pairs=0,moves=0;
+    symbols.forEach(sym=>{const b=document.createElement("button");b.className="memory-tile";b.textContent=sym;b.dataset.symbol=sym;b.dataset.open="1";grid.appendChild(b);
+      b.onclick=()=>{if(lock||b.dataset.open==="1"||b.classList.contains("matched"))return;b.textContent=sym;b.dataset.open="1";if(!first){first=b;return;}moves++;lock=true;
+        if(first.dataset.symbol===sym){first.classList.add("matched");b.classList.add("matched");first.disabled=b.disabled=true;first=null;pairs++;status.textContent=`Pasangan ${pairs}/6 · Langkah ${moves}`;lock=false;if(pairs===6)finishMini("memory");}
+        else{const prev=first;first=null;miniTimer(()=>{prev.textContent="?";b.textContent="?";prev.dataset.open=b.dataset.open="0";lock=false;},650);}
+      };
+    });
+    miniTimer(()=>{grid.querySelectorAll("button").forEach(b=>{b.textContent="?";b.dataset.open="0";});lock=false;status.textContent="Cocokkan semua 6 pasang!";},1300);
+  }
+  function startLakeMini(play){
+    const wrap=document.createElement("div");wrap.className="lake-mini";wrap.innerHTML='<canvas id="lake-mini-canvas" width="420" height="156"></canvas><div class="lake-mini-controls"><button id="lake-left">◀</button><b id="lake-score">Bintang 0/10 · 30 detik</b><button id="lake-right">▶</button></div>';
+    play.appendChild(wrap);const cv=$("lake-mini-canvas"),c=cv.getContext("2d");let boat=210,dir=0,score=0,time=30,last=performance.now(),fall=[],active=true;
+    const move=e=>{const r=cv.getBoundingClientRect();boat=Math.max(14,Math.min(406,(e.clientX-r.left)/r.width*420));};
+    cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);move(e);});cv.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="touch")move(e);});
+    $("lake-left").onpointerdown=()=>dir=-1;$("lake-right").onpointerdown=()=>dir=1;
+    ["lake-left","lake-right"].forEach(k=>$(k).onpointerup=()=>dir=0);
+    function frame(now){if(!active)return;const dt=Math.min(.05,(now-last)/1000);last=now;time-=dt;if(Math.random()<.075)fall.push({x:12+Math.random()*396,y:-8,v:65+Math.random()*65,rock:Math.random()<.25,hit:false});boat=Math.max(14,Math.min(406,boat+dir*230*dt));
+      c.fillStyle="#183650";c.fillRect(0,0,420,156);c.fillStyle="#4f89aa";for(let i=0;i<14;i++)c.fillRect((i*41+now/35)%420,25+(i*19)%110,12,2);
+      c.fillStyle="#e9c56e";c.fillRect(boat-14,133,28,9);c.fillStyle="#fff2a8";c.fillRect(boat-7,128,14,5);
+      fall.forEach(o=>{o.y+=o.v*dt;c.font="17px sans-serif";c.fillStyle=o.rock?"#b8c6d1":"#ffe08a";c.fillText(o.rock?"●":"✦",o.x,o.y);if(o.y>122&&o.y<151&&Math.abs(o.x-boat)<21&&!o.hit){o.hit=true;if(o.rock)time=Math.max(0,time-3);else score++;}});
+      fall=fall.filter(o=>o.y<165&&!o.hit);$("lake-score").textContent=`Bintang ${score}/10 · ${Math.ceil(time)} detik`;
+      if(score>=10){active=false;finishMini("lake");return;}if(time<=0){active=false;wrap.querySelector(".lake-mini-controls").innerHTML='<b>Waktu habis. Coba lagi!</b><button id="lake-retry">ULANGI</button>';$("lake-retry").onclick=()=>startMini("lake");return;}miniAnim=requestAnimationFrame(frame);
+    }miniAnim=requestAnimationFrame(frame);
+  }
+  function startCaveMini(play){
+    const status=document.createElement("p");status.className="small mini-status";play.appendChild(status);
+    const buttons=document.createElement("div");buttons.className="crystal-mini-grid";buttons.innerHTML='<button data-c="0">◆</button><button data-c="1">✦</button><button data-c="2">❖</button><button data-c="3">✧</button>';play.appendChild(buttons);
+    const patterns=[[0,2,1],[3,1,0,2],[2,0,3,1,2]];let round=0,sequence=[],entry=[],showing=false;
+    function flash(n){const b=buttons.querySelector(`[data-c="${n}"]`);b.classList.add("flash");miniTimer(()=>b.classList.remove("flash"),280);}
+    function begin(){sequence=patterns[round];entry=[];showing=true;buttons.querySelectorAll("button").forEach(b=>b.disabled=true);status.textContent=`Amati pola ${round+1}/3...`;let i=0;function step(){if(i>=sequence.length){showing=false;buttons.querySelectorAll("button").forEach(b=>b.disabled=false);status.textContent=`Ulangi urutan · Ronde ${round+1}/3`;return;}flash(sequence[i++]);miniTimer(step,520);}miniTimer(step,350);}
+    buttons.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(showing)return;const n=+b.dataset.c;flash(n);entry.push(n);if(sequence[entry.length-1]!==n){showing=true;status.textContent="Belum tepat. Pola diulang...";miniTimer(begin,700);return;}if(entry.length===sequence.length){round++;if(round===3){finishMini("cave");return;}showing=true;status.textContent="Bagus! Bersiap untuk pola berikutnya...";miniTimer(begin,700);}});
+    const replay=document.createElement("button");replay.className="mini-choice";replay.textContent="ULANGI POLA";replay.onclick=()=>{if(!showing)begin();};play.appendChild(replay);begin();
+  }
+  function startMazeMini(play){
+    const layout=["#########","#S..#...#","###.#.#.#","#...#.#K#","#.###.#.#","#.....#.#","#.#####.#","#.......G","#########"];
+    let x=1,y=1,key=false,done=false;const grid=document.createElement("div");grid.className="maze-mini-grid";play.appendChild(grid);
+    const status=document.createElement("p");status.className="small mini-status";status.textContent="Cari kunci 🔑, lalu menuju hadiah 🎁.";play.appendChild(status);
+    const pad=document.createElement("div");pad.className="maze-mini-pad";pad.innerHTML='<span></span><button data-d="0,-1">▲</button><span></span><button data-d="-1,0">◀</button><button data-d="0,1">▼</button><button data-d="1,0">▶</button>';play.appendChild(pad);
+    function render(){grid.innerHTML="";layout.forEach((row,yy)=>[...row].forEach((tile,xx)=>{const cell=document.createElement("div");cell.className="maze-mini-cell";if(xx===x&&yy===y){cell.classList.add("hero");cell.textContent="●";}else if(tile==="#")cell.classList.add("wall");else if(tile==="K"&&!key)cell.textContent="🔑";else if(tile==="G")cell.textContent=key?"🎁":"🔒";grid.appendChild(cell);}));}
+    function step(dx,dy){if(done)return;const nx=x+dx,ny=y+dy;if(layout[ny]?.[nx]==="#")return;x=nx;y=ny;if(layout[y][x]==="K"){key=true;status.textContent="Kunci didapat! Sekarang cari peti hadiah.";}if(layout[y][x]==="G"){if(!key){status.textContent="Peti masih terkunci. Cari kunci dulu!";}else{done=true;finishMini("maze");return;}}render();}
+    pad.querySelectorAll("button").forEach(b=>b.onclick=()=>{const [dx,dy]=b.dataset.d.split(",").map(Number);step(dx,dy);});render();
+  }
+  function finishQuest(){
+    state.scene="world";hide("dialogue");$("stage").classList.remove("dialogue-open");
+    $("status-text").textContent="QUEST COMPLETE · HAPPY BIRTHDAY";
+    showLetters();
+  }
+  function showLetters(){
+    state.scene="letters";const layer=$("letters-overlay");const list=$("letters-list");list.innerHTML="";
+    miniDefs.forEach((d,i)=>{const article=document.createElement("article");article.className="letter-card";article.innerHTML=`<div class="letter-top">✉ SURAT 0${i+1}</div><h3>${d.letter}</h3><p>${d.body}</p>`;list.appendChild(article);});
+    show("letters-overlay");
+  }
+  function closeLetters(){hide("letters-overlay");state.scene="world";toast("Terima kasih sudah menyelesaikan Birthday Quest. ♥");}
+  function closeMini(){if(miniCurrent){showMiniHub();return;}hide("mini-overlay");state.scene="world";toast("Kamu kembali ke petualangan.");}
   function update(dt){
     if(state.scene==="dialogue"||state.scene==="mini"||state.scene!=="world")return;
     const k=E.keys,t=E.touch;let dx=0,dy=0;
@@ -100,14 +205,14 @@
     }
     state.near=nearObject();if(state.toastTimer>0){state.toastTimer-=dt;if(state.toastTimer<=0)$("toast").classList.remove("show");}
   }
-  function beginWorld(){E.world=makeWorld();E.player=player;state.scene="world";show("hud");hide("screen-create");$("day-label").textContent="DAY 01 · MORNING";toast("Temukan Mira di dekat jalan setapak.");}
-  function save(){const data={x:player.x,y:player.y,memories:state.memories,heroName:state.heroName,hair:state.hair,shirt:state.shirt};localStorage.setItem("birthdayQuestSave",JSON.stringify(data));toast("Progress tersimpan di perangkat.");}
-  function load(){try{const d=JSON.parse(localStorage.getItem("birthdayQuestSave"));if(!d)return false;Object.assign(state,{memories:d.memories||0,heroName:d.heroName||"Adventurer",hair:d.hair||state.hair,shirt:d.shirt||state.shirt});player.x=d.x||player.x;player.y=d.y||player.y;$("item-count").textContent=state.memories;$("quest-progress").textContent=`${state.memories} / 3 kenangan ditemukan`;if(state.memories>=3){state.quest=1;$("quest-title").textContent="Kembali temui Mira";}return true;}catch(e){return false;}}
+  function beginWorld(){E.world=makeWorld();E.player=player;state.scene="world";show("hud");hide("screen-create");$("day-label").textContent="DAY 01 · MORNING";toast("Temukan Mira di dekat jalan setapak.");updateQuestUI();}
+  function save(){const data={x:player.x,y:player.y,memories:state.memories,heroName:state.heroName,hair:state.hair,shirt:state.shirt,completedMinis:state.completedMinis};localStorage.setItem("birthdayQuestSave",JSON.stringify(data));toast("Progress tersimpan di perangkat.");}
+  function load(){try{const d=JSON.parse(localStorage.getItem("birthdayQuestSave"));if(!d)return false;Object.assign(state,{memories:d.memories||0,heroName:d.heroName||"Adventurer",hair:d.hair||state.hair,shirt:d.shirt||state.shirt,completedMinis:Array.isArray(d.completedMinis)?d.completedMinis:[]});player.x=d.x||player.x;player.y=d.y||player.y;$("item-count").textContent=state.memories;$("quest-progress").textContent=`${state.memories} / 3 kenangan ditemukan`;updateQuestUI();if(state.memories>=3){state.quest=1;$("quest-title").textContent=state.completedMinis.length===4?"Kembali temui Mira":"Temukan empat surat";}return true;}catch(e){return false;}}
   $("start-btn").onclick=()=>{hide("screen-menu");show("screen-create");drawPreview();};
   $("enter-world").onclick=()=>{state.heroName=$("hero-name").value.trim()||"Adventurer";beginWorld();};
   $("dialogue-next").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();nextDialogue();});
   $("dialogue-next").addEventListener("pointerup",e=>{e.stopPropagation();});
-  $("mini-close").onclick=closeMini;$("save-btn").onclick=save;
+  $("mini-close").onclick=closeMini;$("letters-close").onclick=closeLetters;$("save-btn").onclick=save;
   function drawPreview(){const c=$("avatar-preview").getContext("2d");c.imageSmoothingEnabled=false;c.clearRect(0,0,96,112);c.fillStyle="#263d31";c.fillRect(0,0,96,112);drawPerson(c,41,39,state.shirt,state.hair);}
   document.querySelectorAll("#hair-swatches button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#hair-swatches button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");state.hair=b.dataset.color;drawPreview();});
   document.querySelectorAll("#shirt-swatches button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#shirt-swatches button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");state.shirt=b.dataset.color;drawPreview();});
