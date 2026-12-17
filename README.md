@@ -51,3 +51,10 @@ The supplied Stardew Valley Android archive contains XNB content files. Its mani
 - Rebuilt start and character-creation cards for short landscape Android viewports.
 - Added cache-busting query versions to CSS and JavaScript references.
 - Added viewport-fit=cover for mobile safe areas.
+
+
+## v0.8 — Character creator landscape fix
+- Rebuilt character creator content as a two-column grid.
+- Avatar preview has a fixed column; name and color controls use a constrained flexible column.
+- The enter-world button spans the full card width instead of sitting under the avatar.
+- Compact landscape and short-height layouts reduce spacing without allowing controls to overlap.
