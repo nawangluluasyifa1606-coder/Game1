@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#18251f">
 <title>Birthday Quest — A Little Adventure</title>
-<link rel="stylesheet" href="src/style.css?v=1.0">
+<link rel="stylesheet" href="src/style.css?v=0.9.1">
 </head>
 <body>
 <div id="game-shell">
@@ -30,12 +30,11 @@
       </div>
     </section>
     <section id="dialogue" class="dialogue hidden"><div class="speaker" id="speaker">MYSTERIOUS FRIEND</div><p id="dialogue-text"></p><button id="dialogue-next">LANJUT <span>▸</span></button></section>
-    <section id="mini-overlay" class="overlay hidden"><div class="panel mini-panel"><div class="eyebrow">A LITTLE CHALLENGE</div><h2 id="mini-title">Star Catch</h2><p id="mini-copy">Selesaikan tantangan untuk mendapatkan surat.</p><div id="mini-play"></div><button id="mini-close" class="primary" disabled>SELESAIKAN MINI GAME</button></div></section>
-    <section id="letters-overlay" class="overlay hidden"><div class="panel letters-panel"><div class="eyebrow">THREE LITTLE LETTERS</div><h2 id="letters-title">Surat untukmu</h2><div class="letter-paper"><div class="letter-stamp">✦</div><p id="letter-body"></p><small id="letter-from">— Seseorang yang menyayangimu</small></div><div class="letter-nav"><button id="letter-prev" type="button">← SEBELUMNYA</button><span id="letter-index">1 / 3</span><button id="letter-next" type="button">BERIKUTNYA →</button></div><button id="letters-close" class="primary">KEMBALI KE PETUALANGAN</button></div></section>
+    <section id="mini-overlay" class="overlay hidden"><div class="panel mini-panel"><div class="eyebrow">A LITTLE CHALLENGE · FOUR LETTERS</div><h2 id="mini-title">Empat Kenangan Kecil</h2><p id="mini-copy">Selesaikan setiap tantangan untuk mendapatkan satu surat.</p><div id="mini-play"></div><button id="mini-close" class="primary">KEMBALI KE DUNIA</button></div></section>
+    <section id="letters-overlay" class="overlay hidden"><div class="panel letters-panel"><div class="eyebrow">THE LAST LITTLE SURPRISE</div><h2>Empat Surat Untukmu</h2><p>Setiap tantangan menyimpan satu pesan. Ini semua surat yang kamu kumpulkan.</p><div id="letters-list"></div><button id="letters-close" class="primary">SIMPAN DI HATI ♥</button></div></section>
     <div id="hud" class="hidden">
       <div class="quest-card"><div class="quest-icon">✦</div><div><small>JOURNAL · MAIN QUEST</small><b id="quest-title">Temui teman misterius</b><span id="quest-progress">0 / 3 kenangan ditemukan</span></div></div>
       <div class="inventory"><span>✿</span><b id="item-count">0</b><small>MEMORIES</small></div>
-      <div class="letter-counter"><span>✉</span><b id="letter-count">0/3</b><small>SURAT</small></div>
       <div class="toast" id="toast"></div>
       <div class="touch-controls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><button id="action-btn" class="action">A<br><small>ACTION</small></button></div>
       <div class="hint">WASD / ARROW KEYS · E / SPACE TO INTERACT</div>

@@ -67,9 +67,9 @@ The supplied Stardew Valley Android archive contains XNB content files. Its mani
 - Forces the enter-world CTA to span the full card width.
 - Uses stronger scoped selectors to prevent earlier styles from overriding the creator layout.
 
-
-## v1.0 — Three mini-games and birthday letters
-- Added three playable stations: Star Catch, Memory Match, and Birthday Cake.
-- Each completed mini-game awards one unique letter; completed games cannot award duplicates.
-- Added a letter counter and a final letter-reading scene after all three letters are collected and the main quest is completed.
-- Letter collection is included in local save data.
+## v1.0 — Four mini-games and birthday letters
+- Added four original implementations inspired by the mini-game mechanics in the supplied reference HTML: Memory Forest, Starry Lake, Crystal Cave, and Lost Gift Maze.
+- Kept Birthday Quest's own world, character creator, NPC, HUD, visual identity, and ending flow.
+- Each completed mini-game awards one sealed letter. Letter contents remain hidden until the player completes the main quest and returns to Mira.
+- Mini-game completion progress is included in local save data.
+- The reference file's other world, UI, and ending systems were not imported.
