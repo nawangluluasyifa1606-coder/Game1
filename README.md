@@ -30,3 +30,9 @@ The supplied Stardew Valley Android archive contains XNB content files. Its mani
 - Dialogue completion now triggers its follow-up callback deterministically.
 - Final surprise starts only after the player presses Continue through Mira's post-collectible dialogue.
 - Dialogue panel is layered above HUD and touch controls are hidden while dialogue is active.
+
+
+## v0.5 — Adaptive UI & orientation
+- UI now adapts to portrait and landscape instead of blocking portrait mode.
+- Added a rotate/fullscreen control that requests landscape orientation where supported by the browser.
+- Browser/platform restrictions are handled with a clear fallback message.
