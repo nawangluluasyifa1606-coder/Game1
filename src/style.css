@@ -463,3 +463,16 @@ button{ -webkit-tap-highlight-color:transparent; }
  .letter-card h3{font-size:10px;margin:3px 0}
  .letter-card p{font-size:9px;line-height:1.3}
 }
+
+
+/* v1.1 quest progression, riddle and chest interaction */
+.riddle-box{
+  max-width:620px;margin:0 auto;padding:clamp(14px,3vw,26px);
+  border:1px solid #b6ad7b;background:#1b3027;color:#e9e5cf;text-align:center;
+}
+.riddle-glyph{font-size:28px;letter-spacing:8px;color:#edcf82;margin:4px 0 12px}
+.riddle-box h3{font-family:Georgia,serif;font-size:clamp(19px,3vw,27px);margin:8px 0}
+.riddle-box p{font-size:clamp(12px,1.8vw,15px);line-height:1.6;max-width:500px;margin:10px auto 18px}
+.riddle-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:440px;margin:0 auto}
+.riddle-choices button{min-height:42px}
+@media(max-width:520px){.riddle-choices{grid-template-columns:1fr}}

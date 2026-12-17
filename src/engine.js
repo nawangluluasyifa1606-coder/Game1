@@ -21,6 +21,7 @@
       for(let y=sy;y<ey;y++)for(let x=sx;x<ex;x++){const tile=this.world.tiles[y]?.[x]??0;drawTile(c,x*TILE-cam.x,y*TILE-cam.y,tile,x,y);}
       const actors=[...this.world.objects.filter(o=>o.visible!==false),p].sort((a,b)=>(a.y+a.h)-(b.y+b.h));
       for(const a of actors){if(a.draw)a.draw(c,Math.round(a.x-cam.x),Math.round(a.y-cam.y));}
+      drawRain(c,w,h,performance.now()/10);
       drawVignette(c,w,h);
     }
   };
@@ -31,6 +32,18 @@
     if(t===3){c.fillStyle="#b49a68";c.fillRect(x+2,y+3,3,2);c.fillRect(x+10,y+11,2,2);}
     if(t===5){c.fillStyle="#78aeb0";c.fillRect(x+((gx+gy)%9),y+5,4,1);}
     if(t===6){c.fillStyle="#d2bd80";c.fillRect(x,y,16,2);}
+  }
+  function drawRain(c,w,h,t){
+    // Dense diagonal rain, layered over the forest world.
+    c.save();c.globalAlpha=.48;c.strokeStyle="#a9c7c8";c.lineWidth=1;
+    const count=Math.floor(w*h/1150);
+    for(let i=0;i<count;i++){
+      const x=(i*47+(t*.34))%w;
+      const y=(i*83+(t*.78))%h;
+      c.beginPath();c.moveTo(x,y);c.lineTo(x-4,y+11);c.stroke();
+    }
+    c.restore();
+    c.fillStyle="#172c2d22";c.fillRect(0,0,w,h);
   }
   function drawVignette(c,w,h){const g=c.createRadialGradient(w/2,h/2,50,w/2,h/2,Math.max(w,h)*.72);g.addColorStop(.65,"#09150b00");g.addColorStop(1,"#09150b55");c.fillStyle=g;c.fillRect(0,0,w,h);}
   Engine.makeSprite=(palette,dir="down",frame=0)=>({palette,dir,frame});
