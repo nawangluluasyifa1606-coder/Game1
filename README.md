@@ -36,3 +36,10 @@ The supplied Stardew Valley Android archive contains XNB content files. Its mani
 - UI now adapts to portrait and landscape instead of blocking portrait mode.
 - Added a rotate/fullscreen control that requests landscape orientation where supported by the browser.
 - Browser/platform restrictions are handled with a clear fallback message.
+
+
+## v0.6 — Android viewport and start screen fix
+- Rebuilt the page shell as a viewport-height grid with a flexible game stage.
+- Start and character-creation overlays can scroll when browser chrome reduces available height.
+- Compact landscape typography keeps the start button visible on short screens.
+- Removed the stray literal `\\n` text node from the page.
