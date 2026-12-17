@@ -58,3 +58,11 @@ The supplied Stardew Valley Android archive contains XNB content files. Its mani
 - Avatar preview has a fixed column; name and color controls use a constrained flexible column.
 - The enter-world button spans the full card width instead of sitting under the avatar.
 - Compact landscape and short-height layouts reduce spacing without allowing controls to overlap.
+
+
+## v0.9.1 — Character creator hard override
+- Uses a cache-busted stylesheet URL.
+- Constrains the creator card to a centered, readable width on wide landscape screens.
+- Explicitly lays out avatar and form as separate grid columns.
+- Forces the enter-world CTA to span the full card width.
+- Uses stronger scoped selectors to prevent earlier styles from overriding the creator layout.
