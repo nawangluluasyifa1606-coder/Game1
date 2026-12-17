@@ -43,3 +43,11 @@ The supplied Stardew Valley Android archive contains XNB content files. Its mani
 - Start and character-creation overlays can scroll when browser chrome reduces available height.
 - Compact landscape typography keeps the start button visible on short screens.
 - Removed the stray literal `\\n` text node from the page.
+
+
+## v0.7 — Actual responsive layout rebuild
+- Removed the stacked experimental media-query overrides from previous iterations.
+- Replaced them with one viewport-height grid layout.
+- Rebuilt start and character-creation cards for short landscape Android viewports.
+- Added cache-busting query versions to CSS and JavaScript references.
+- Added viewport-fit=cover for mobile safe areas.
