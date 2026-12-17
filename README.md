@@ -73,3 +73,20 @@ The supplied Stardew Valley Android archive contains XNB content files. Its mani
 - Each completed mini-game awards one sealed letter. Letter contents remain hidden until the player completes the main quest and returns to Mira.
 - Mini-game completion progress is included in local save data.
 - The reference file's other world, UI, and ending systems were not imported.
+
+
+## v1.1 — Story progression update
+- New opening objective: find Mira before any collectibles or mini-game stations appear.
+- Mira assigns a three-doll search quest; dolls are hidden around the rainy forest.
+- Heavy diagonal rain is rendered over the world.
+- After returning the dolls, four chest stations appear. Each chest launches one mini-game and awards one letter.
+- After all four chests, an ancient altar appears with a riddle. Correct answer grants the ancient key.
+- A locked gate appears; using the key triggers the ending and opens all four letters.
+- Quest stage and collectibles are included in local save data.
+
+
+## v1.1.1 — Progression polish
+- Refreshes engine, game script and stylesheet URLs to avoid stale GitHub Pages cache.
+- Reconstructed doll visibility from saved doll count when resuming a save.
+- Increased mini-game challenge: 8 memory pairs, tighter Starry Lake timer with more hazards, and longer Crystal Cave sequences.
+- Riddle panel closes back to the forest rather than opening the mini-game hub.
