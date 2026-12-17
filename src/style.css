@@ -146,3 +146,109 @@ footer{height:auto;min-width:0;padding:0 14px}
 
 /* Touch devices: prevent browser gestures stealing game controls */
 button{ -webkit-tap-highlight-color:transparent; }
+
+
+/* v0.8 — character creator layout correction */
+#screen-create{
+  padding:clamp(8px,2.5vw,24px);
+  overflow:auto;
+  align-items:center;
+  justify-items:center;
+}
+#screen-create .create-panel{
+  width:min(92%,680px);
+  max-width:680px;
+  min-width:0;
+  padding:clamp(14px,2.2vw,24px);
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+#screen-create .create-panel h2{
+  margin:6px 0 12px;
+  line-height:1.15;
+}
+#screen-create .creator-layout{
+  display:grid;
+  grid-template-columns:104px minmax(0,1fr);
+  align-items:center;
+  gap:clamp(12px,2vw,20px);
+  width:100%;
+  min-width:0;
+  margin:8px 0 14px;
+}
+#screen-create .avatar-preview{
+  width:104px;
+  height:116px;
+  min-width:0;
+  justify-self:center;
+}
+#screen-create .avatar-preview canvas{
+  width:100%;
+  height:100%;
+  max-width:96px;
+  object-fit:contain;
+}
+#screen-create .creator-fields{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  min-width:0;
+  width:100%;
+}
+#screen-create .creator-fields label{display:block;min-width:0}
+#screen-create .creator-fields input{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#screen-create .swatches{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+}
+#screen-create .create-panel > .primary{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  min-height:44px;
+  flex:0 0 auto;
+}
+#screen-create .create-panel > .primary span{float:right}
+
+/* Landscape phone: compact but never let the avatar collide with the form or CTA. */
+@media(max-width:900px) and (orientation:landscape){
+  #screen-create{padding:5px 10px}
+  #screen-create .create-panel{
+    width:min(84%,650px);
+    max-width:650px;
+    padding:9px 16px;
+  }
+  #screen-create .create-panel h2{font-size:19px;margin:3px 0 7px}
+  #screen-create .creator-layout{
+    grid-template-columns:82px minmax(0,1fr);
+    gap:12px;
+    margin:5px 0 8px;
+  }
+  #screen-create .avatar-preview{width:76px;height:78px}
+  #screen-create .creator-fields{gap:6px}
+  #screen-create .creator-fields label{font-size:8px}
+  #screen-create .creator-fields input{padding:5px 7px;margin-top:3px;font-size:10px}
+  #screen-create .swatches{gap:7px;margin-top:4px}
+  #screen-create .swatches button{width:19px;height:19px}
+  #screen-create .create-panel > .primary{min-height:34px;padding:7px 12px;font-size:9px}
+}
+@media(max-height:430px) and (orientation:landscape){
+  #screen-create{padding:3px 8px}
+  #screen-create .create-panel{padding:6px 12px}
+  #screen-create .create-panel h2{font-size:16px;margin:2px 0 4px}
+  #screen-create .creator-layout{grid-template-columns:66px minmax(0,1fr);gap:9px;margin:3px 0 5px}
+  #screen-create .avatar-preview{width:62px;height:62px}
+  #screen-create .creator-fields{gap:4px}
+  #screen-create .creator-fields label{font-size:7px}
+  #screen-create .swatches button{width:16px;height:16px}
+  #screen-create .create-panel > .primary{min-height:29px;padding:5px 10px}
+}
