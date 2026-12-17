@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#18251f">
+<title>Birthday Quest — A Little Adventure</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="game-shell">
+  <header class="topbar"><div class="brand"><span class="brand-mark">✦</span><div><b>BIRTHDAY QUEST</b><small>A LITTLE ADVENTURE</small></div></div><div class="top-actions"><span id="day-label">DAY 01 · MORNING</span><button id="sound-btn" aria-label="Sound">♫</button></div></header>
+  <div id="rotate-hint" aria-live="polite"><span>↻</span><b>PUTAR PERANGKAT</b><small>Untuk pengalaman bermain terbaik, gunakan mode landscape.</small></div>\n  <main id="stage">
+    <canvas id="game" width="480" height="270" aria-label="Birthday Quest game"></canvas>
+    <section id="screen-menu" class="overlay">
+      <div class="menu-card">
+        <div class="eyebrow">A SPECIAL DAY IS WAITING</div><h1>Birthday<br><em>Quest</em></h1>
+        <p>Sebuah petualangan kecil untuk seseorang yang istimewa.</p>
+        <button id="start-btn" class="primary">MULAI PETUALANGAN <span>→</span></button>
+        <div class="menu-foot">▲ EXPLORE · COLLECT · CELEBRATE ▲</div>
+      </div>
+    </section>
+    <section id="screen-create" class="overlay hidden">
+      <div class="panel create-panel"><div class="eyebrow">FIRST, YOUR ADVENTURER</div><h2>Buat karaktermu</h2>
+        <div class="creator-layout"><div class="avatar-preview"><canvas id="avatar-preview" width="96" height="112"></canvas></div><div class="creator-fields">
+          <label>Nama karakter<input id="hero-name" maxlength="14" value="Adventurer"></label>
+          <label>Warna rambut<div class="swatches" id="hair-swatches"><button data-color="#5a352b" class="selected" style="--sw:#5a352b"></button><button data-color="#d99a42" style="--sw:#d99a42"></button><button data-color="#25252e" style="--sw:#25252e"></button><button data-color="#c86e83" style="--sw:#c86e83"></button></div></label>
+          <label>Warna baju<div class="swatches" id="shirt-swatches"><button data-color="#4f8f78" class="selected" style="--sw:#4f8f78"></button><button data-color="#668bc4" style="--sw:#668bc4"></button><button data-color="#bd7181" style="--sw:#bd7181"></button><button data-color="#d39b4e" style="--sw:#d39b4e"></button></div></label>
+        </div></div>
+        <button id="enter-world" class="primary">MASUK KE DUNIA <span>→</span></button>
+      </div>
+    </section>
+    <section id="dialogue" class="dialogue hidden"><div class="speaker" id="speaker">MYSTERIOUS FRIEND</div><p id="dialogue-text"></p><button id="dialogue-next">LANJUT <span>▸</span></button></section>
+    <section id="mini-overlay" class="overlay hidden"><div class="panel mini-panel"><div class="eyebrow">A LITTLE CHALLENGE</div><h2 id="mini-title">Star Catch</h2><p id="mini-copy">Tap the stars before they fade.</p><div id="mini-play"></div><button id="mini-close" class="primary">KEMBALI KE DUNIA</button></div></section>
+    <div id="hud" class="hidden">
+      <div class="quest-card"><div class="quest-icon">✦</div><div><small>JOURNAL · MAIN QUEST</small><b id="quest-title">Temui teman misterius</b><span id="quest-progress">0 / 3 kenangan ditemukan</span></div></div>
+      <div class="inventory"><span>✿</span><b id="item-count">0</b><small>MEMORIES</small></div>
+      <div class="toast" id="toast"></div>
+      <div class="touch-controls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><button id="action-btn" class="action">A<br><small>ACTION</small></button></div>
+      <div class="hint">WASD / ARROW KEYS · E / SPACE TO INTERACT</div>
+    </div>
+  </main>
+  <footer><span>© BIRTHDAY QUEST</span><span id="status-text">A WORLD MADE WITH LOVE</span><button id="save-btn">SAVE GAME</button></footer>
+</div>
+<script src="src/engine.js"></script><script src="src/game.js"></script>
+</body></html>
