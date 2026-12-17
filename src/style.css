@@ -395,3 +395,70 @@ button{ -webkit-tap-highlight-color:transparent; }
     padding:6px 10px !important;
   }
 }
+
+
+/* v1.0 — three mini-games and birthday letter collection */
+.letter-counter{
+  position:absolute;top:86px;right:14px;z-index:12;
+  display:flex;align-items:center;gap:6px;padding:7px 10px;
+  border:1px solid #82927d;background:#1b2d24eF;color:#f0d28b;
+}
+.letter-counter span{font-size:17px}
+.letter-counter b{font-size:13px;color:#f4f0df}
+.letter-counter small{font-size:7px;letter-spacing:1px;color:#aab5a8}
+.mini-panel{width:min(92%,560px);max-height:92%;overflow:auto}
+#mini-play{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:10px;min-height:100px;margin:16px 0;padding:12px;
+  background:#14251d;border:1px solid #506454;
+}
+.mini-star,.memory-card,.cake-choice{
+  border:1px solid #82927d;background:#294235;color:#f2d38b;
+  touch-action:manipulation;cursor:pointer;
+}
+.mini-star{width:58px;height:58px;font-size:30px}
+.mini-star.caught{opacity:.25;transform:scale(.85)}
+.memory-card{width:clamp(54px,12vw,76px);height:clamp(58px,13vw,82px);font-size:27px}
+.memory-card.revealed{background:#e9ca83;color:#25352b}
+.memory-card.matched{background:#527b60;color:#fff1bd;opacity:.6}
+.cake-status{width:100%;text-align:center;color:#f2d38b;font-size:12px;letter-spacing:1px}
+.cake-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.cake-choice{width:54px;height:54px;font-size:26px}
+.cake-choice.chosen{background:#557b60;opacity:.65}
+.cake-choice.wrong{border-color:#d47777;transform:translateY(-3px)}
+#mini-close:disabled{opacity:.45;filter:grayscale(.5)}
+.letters-panel{width:min(92%,600px);max-height:94%;overflow:auto}
+.letter-paper{
+  position:relative;margin:14px 0;padding:24px 22px 20px;
+  min-height:190px;background:#f0dfb6;color:#344338;
+  border:5px double #b79a62;box-shadow:7px 7px 0 #0c1710;
+}
+.letter-stamp{font-size:24px;color:#b88d4b;text-align:right}
+.letter-paper p{
+  white-space:pre-line;font-family:Georgia,serif;
+  font-size:clamp(14px,2.2vw,17px);line-height:1.7;color:#344338;
+}
+.letter-paper small{display:block;margin-top:18px;text-align:right;color:#69745f;font-style:italic}
+.letter-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px}
+.letter-nav button{border:1px solid #788a75;background:#20352a;color:#f1d38d;padding:9px 10px;font-size:9px}
+.letter-nav button:disabled{opacity:.35}
+.letter-nav span{font-size:11px;color:#d9c48f}
+@media(max-width:900px) and (orientation:landscape){
+  .letter-counter{top:47px;right:8px;padding:4px 7px}
+  .mini-panel,.letters-panel{width:min(76%,620px);padding:10px 16px}
+  #mini-play{min-height:65px;margin:7px 0;padding:7px;gap:7px}
+  .mini-star{width:43px;height:43px;font-size:23px}
+  .memory-card{width:46px;height:46px;font-size:20px}
+  .cake-choice{width:40px;height:40px;font-size:20px}
+  .letter-paper{min-height:120px;padding:12px 16px;margin:7px 0}
+  .letter-paper p{font-size:12px;line-height:1.4;margin:5px 0}
+  .letter-paper small{margin-top:8px}
+  .letter-stamp{font-size:16px}
+  .letter-nav{margin:5px 0 7px}
+  .letter-nav button{padding:6px 8px;font-size:8px}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .letter-counter{top:76px;right:7px;padding:5px 7px}
+  .mini-panel,.letters-panel{width:94%;padding:14px}
+  .letter-paper{padding:18px 15px}
+}
