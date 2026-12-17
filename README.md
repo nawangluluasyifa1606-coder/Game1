@@ -66,3 +66,10 @@ The supplied Stardew Valley Android archive contains XNB content files. Its mani
 - Explicitly lays out avatar and form as separate grid columns.
 - Forces the enter-world CTA to span the full card width.
 - Uses stronger scoped selectors to prevent earlier styles from overriding the creator layout.
+
+
+## v1.0 — Three mini-games and birthday letters
+- Added three playable stations: Star Catch, Memory Match, and Birthday Cake.
+- Each completed mini-game awards one unique letter; completed games cannot award duplicates.
+- Added a letter counter and a final letter-reading scene after all three letters are collected and the main quest is completed.
+- Letter collection is included in local save data.
